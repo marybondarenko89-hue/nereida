@@ -1243,3 +1243,26 @@ html { scroll-behavior: smooth; }
   .logbook-left-bottom { left: 14px; right: auto; top: 735px; }
   .logbook-right-bottom { right: 14px; left: auto; top: 735px; }
 }
+
+
+/* Intro tile alignment: centered group, left-aligned text. */
+.tile.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: 18px;
+  box-sizing: border-box;
+}
+.tile.intro > div {
+  width: max-content;
+  max-width: 100%;
+  text-align: left;
+  flex: 0 0 auto;
+}
+@media (max-width: 600px) {
+  .tile.intro {
+    padding: 10px;
+  }
+}
