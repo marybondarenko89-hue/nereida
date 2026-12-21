@@ -104,10 +104,15 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  text-align: left;
   gap: 18px;
   align-self: stretch;
   box-sizing: border-box;
+}
+.tile.intro > div {
+  width: max-content;
+  max-width: 100%;
+  text-align: left;
 }
 
 .tile.intro>div {
@@ -467,7 +472,7 @@ section {
 
 .app-showcase {
   position: relative;
-  min-height: 620px;
+  min-height: 1120px;
   overflow: hidden;
   padding: 0;
   display: grid;
@@ -486,7 +491,8 @@ section {
 
 .app-word {
   position: absolute;
-  top: 44px;
+  z-index: 1;
+  top: 96px;
   left: 0;
   right: 0;
   text-align: center;
@@ -501,9 +507,9 @@ section {
   position: relative;
   z-index: 1;
   display: block;
-  width: min(430px,72vw);
+  width: min(394px,72vw);
   height: auto;
-  margin: 34px auto -18px;
+  margin: 263px auto 0;
   object-fit: contain;
   filter: drop-shadow(0 28px 48px #001827aa);
   animation: float 7s ease-in-out infinite;
@@ -1146,3 +1152,34 @@ footer {
     transform: none;
   }
 }
+
+.logbook-callout {
+  position: absolute;
+  z-index: 2;
+  width: 300px;
+  color: #e7f5f6;
+  font: 400 14px/1.55 var(--onest);
+}
+.logbook-callout span {
+  display: block;
+  color: var(--mint);
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .02em;
+  margin-bottom: 14px;
+}
+.logbook-callout p { margin: 0; }
+.logbook-left-top { left: max(calc((100% - 1200px)/2), 40px); top: 560px; }
+.logbook-left-bottom { left: max(calc((100% - 1200px)/2), 40px); top: 800px; }
+.logbook-right-top { right: max(calc((100% - 1200px)/2), 40px); top: 560px; }
+.logbook-right-bottom { right: max(calc((100% - 1200px)/2), 40px); top: 800px; }
+.decor-section { position: relative; overflow: hidden; }
+.sea-art {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  object-fit: contain;
+}
+.nautilus-art { width: 300px; height: 300px; right: 7%; top: 80px; opacity: .3; transform: rotate(23deg); }
+.manta-art { width: 300px; height: 300px; right: 4%; top: 8px; opacity: .48; }
+.jellyfish-art { width: 240px; height: 240px; left: 7%; top: 80px; opacity: .46; }
+.decor-section > .container { position: relative; z-index: 1; }
