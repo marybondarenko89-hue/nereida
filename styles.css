@@ -460,7 +460,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,#082b43b8,#082b4366),url("assets/underwater-3.jpg") center/cover;
+  background: linear-gradient(90deg,#082b43b8,#082b4366),url("underwater-3.jpg") center/cover;
   filter: blur(1px);
   transform: scale(1.03);
 }
@@ -562,7 +562,7 @@ section {
 .cabin-photo {
   height: 360px;
   border-radius: 22px;
-  background: url("assets/underwater-4.jpg") center/cover;
+  background: url("underwater-4.jpg") center/cover;
   position: relative;
   overflow: hidden;
 }
@@ -829,7 +829,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,#061e31a8,#061e3144,#061e31b8),url("assets/underwater-5.jpg") center/cover;
+  background: linear-gradient(90deg,#061e31a8,#061e3144,#061e31b8),url("underwater-5.jpg") center/cover;
   filter: saturate(.8);
 }
 
