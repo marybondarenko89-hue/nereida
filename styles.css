@@ -1197,3 +1197,24 @@ footer {
 .manta-art { width: 300px; height: 300px; right: 4%; top: 8px; opacity: .48; }
 .jellyfish-art { width: 240px; height: 240px; left: 7%; top: 80px; opacity: .46; }
 .decor-section > .container { position: relative; z-index: 1; }
+
+/* Accessible keyboard focus and skip navigation */
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  color: #0b2c43;
+  background: #68dcd0;
+  border-radius: 6px;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus-visible { transform: translateY(0); }
+:where(a,button,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+html { scroll-behavior: smooth; }
+:where(section,[id]) { scroll-margin-top: 24px; }
