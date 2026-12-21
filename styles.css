@@ -1218,3 +1218,28 @@ footer {
 }
 html { scroll-behavior: smooth; }
 :where(section,[id]) { scroll-margin-top: 24px; }
+
+
+/* Mobile logbook overrides: keep these after the base callout rules. */
+@media (max-width:600px) {
+  .app-showcase {
+    min-height: 920px;
+  }
+  .app-phone-image {
+    width: min(320px,76vw);
+    margin-top: 210px;
+  }
+  .logbook-callout {
+    width: calc(50% - 28px);
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .logbook-callout span {
+    font-size: 8px;
+    margin-bottom: 8px;
+  }
+  .logbook-left-top { left: 14px; right: auto; top: 100px; }
+  .logbook-right-top { right: 14px; left: auto; top: 100px; }
+  .logbook-left-bottom { left: 14px; right: auto; top: 735px; }
+  .logbook-right-bottom { right: 14px; left: auto; top: 735px; }
+}
