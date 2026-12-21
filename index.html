@@ -12,7 +12,7 @@
 <body>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="hero" id="top">
-  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="assets/underwater-2.jpg">
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="assets/underwater-2.jpg">
     <source src="assets/nereida-hero-video.mp4" type="video/mp4">
   </video>
   <div class="tile-grid" aria-label="NEREIDA — подводные путешествия">
@@ -145,36 +145,58 @@ if(toggle&&video){
   });
 }
 
-// Figma illustrations were exported with a light canvas. Remove neutral near-white pixels
-// so the sea creatures sit directly on the section background without square panels.
+// Remove only the near-white background connected to the image edges.
+// Unlike global color-keying, this preserves light details inside each sea creature.
 document.querySelectorAll('img.sea-art').forEach(img=>{
-  const makeTransparent=()=>{
+  const makeBackgroundTransparent=()=>{
     if(img.dataset.bgCleaned==='1'||!img.naturalWidth) return;
     try{
       const canvas=document.createElement('canvas');
-      canvas.width=img.naturalWidth; canvas.height=img.naturalHeight;
+      canvas.width=img.naturalWidth;
+      canvas.height=img.naturalHeight;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      if(!ctx) return;
       ctx.drawImage(img,0,0);
       const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
-      const px=frame.data;
-      for(let n=0;n<px.length;n+=4){
-        const max=Math.max(px[n],px[n+1],px[n+2]);
-        const min=Math.min(px[n],px[n+1],px[n+2]);
-        const light=(px[n]+px[n+1]+px[n+2])/3;
-        if(light>214 && max-min<30){
-          const keep=Math.max(0,Math.min(1,(246-light)/28));
-          px[n+3]=Math.round(px[n+3]*keep);
-        }
+      const pixels=frame.data;
+      const width=canvas.width, height=canvas.height;
+      const visited=new Uint8Array(width*height);
+      const queue=new Int32Array(width*height);
+      let head=0,tail=0;
+      const isBackground=(index)=>{
+        const p=index*4;
+        const r=pixels[p],g=pixels[p+1],b=pixels[p+2];
+        const max=Math.max(r,g,b),min=Math.min(r,g,b);
+        const light=(r+g+b)/3;
+        return light>214 && max-min<34;
+      };
+      const add=(index)=>{
+        if(index<0||index>=width*height||visited[index]||!isBackground(index)) return;
+        visited[index]=1;
+        queue[tail++]=index;
+      };
+      for(let x=0;x<width;x++){add(x);add((height-1)*width+x);}
+      for(let y=1;y<height-1;y++){add(y*width);add(y*width+width-1);}
+      while(head<tail){
+        const index=queue[head++];
+        const p=index*4;
+        const light=(pixels[p]+pixels[p+1]+pixels[p+2])/3;
+        pixels[p+3]=Math.round(pixels[p+3]*Math.max(0,Math.min(1,(246-light)/32)));
+        const x=index%width;
+        if(x>0)add(index-1);
+        if(x<width-1)add(index+1);
+        if(index>=width)add(index-width);
+        if(index<width*(height-1))add(index+width);
       }
       ctx.putImageData(frame,0,0);
       img.dataset.bgCleaned='1';
       img.src=canvas.toDataURL('image/png');
     }catch(error){
-      console.warn('Could not remove the illustration background:',error);
+      console.warn('Could not process the sea illustration background:',error);
     }
   };
-  if(img.complete) makeTransparent();
-  else img.addEventListener('load',makeTransparent,{once:true});
+  if(img.complete) makeBackgroundTransparent();
+  else img.addEventListener('load',makeBackgroundTransparent,{once:true});
 });
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){
