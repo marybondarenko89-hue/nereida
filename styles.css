@@ -99,11 +99,13 @@ a {
   background: #68dcd0;
   border: 0;
   color: #0b2c43;
-  font: 500 15px/1.35 var(--mono);
+  font: 500 13px/1.35 var(--mono);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
   align-self: stretch;
   box-sizing: border-box;
 }
@@ -149,16 +151,27 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
 }
 
 .letter span {
   font: 700 clamp(58px,9.45vw,136px)/1 var(--unbounded);
   color: #fff;
+  display: inline-block;
   transition: transform .65s cubic-bezier(.2,.8,.2,1),filter .65s;
+  animation: letterWave 9s ease-in-out infinite;
 }
 
+.letter:nth-of-type(16) span { animation-delay: -.8s; }
+.letter:nth-of-type(17) span { animation-delay: -1.6s; }
+.letter:nth-of-type(18) span { animation-delay: -2.4s; }
+.letter:nth-of-type(19) span { animation-delay: -3.2s; }
+.letter:nth-of-type(20) span { animation-delay: -4s; }
+.letter:nth-of-type(21) span { animation-delay: -4.8s; }
+.letter:nth-of-type(22) span { animation-delay: -5.6s; }
+
 .letter:hover span {
+  animation-play-state: paused;
   transform: translateY(-7px) skewY(-2deg);
   filter: drop-shadow(0 10px 12px #68dcd055);
 }
