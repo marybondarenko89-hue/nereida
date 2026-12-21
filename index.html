@@ -119,9 +119,13 @@ toggle.addEventListener('click',async()=>{
   label.textContent=enabled?'Звук включён':'Звук выключен';
   icon.textContent=enabled?'◖)))':'◖))';
 });
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target);}
-}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+    entry.target.classList.add('in');
+  } else {
+    entry.target.classList.remove('in');
+  }
+}),{threshold:0.14,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 </script>
 </body></html>
