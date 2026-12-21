@@ -118,13 +118,56 @@ const video=document.getElementById('heroVideo');
 const toggle=document.getElementById('soundToggle');
 const label=document.getElementById('soundLabel');
 const icon=document.getElementById('soundIcon');
-toggle.addEventListener('click',async()=>{
-  video.muted=!video.muted;
-  if(!video.muted){try{await video.play();}catch(e){video.muted=true;}}
-  const enabled=!video.muted;
-  toggle.setAttribute('aria-pressed',String(enabled));
-  label.textContent=enabled?'Звук включён':'Звук выключен';
-  icon.textContent=enabled?'◖)))':'◖))';
+
+// Retry muted autoplay when the media becomes ready; browsers may defer the first attempt.
+if(video){
+  video.muted=true;
+  const startHeroVideo=()=>video.play().catch(()=>{});
+  if(video.readyState>=2) startHeroVideo();
+  else video.addEventListener('canplay',startHeroVideo,{once:true});
+  video.addEventListener('error',()=>console.warn('NEREIDA hero video could not be decoded or loaded.'));
+}
+if(toggle&&video){
+  toggle.addEventListener('click',async()=>{
+    video.muted=!video.muted;
+    if(!video.muted){try{await video.play();}catch(e){video.muted=true;}}
+    const enabled=!video.muted;
+    toggle.setAttribute('aria-pressed',String(enabled));
+    if(label) label.textContent=enabled?'Звук включён':'Звук выключен';
+    if(icon) icon.textContent=enabled?'◖)))':'◖))';
+  });
+}
+
+// Figma illustrations were exported with a light canvas. Remove neutral near-white pixels
+// so the sea creatures sit directly on the section background without square panels.
+document.querySelectorAll('img.sea-art').forEach(img=>{
+  const makeTransparent=()=>{
+    if(img.dataset.bgCleaned==='1'||!img.naturalWidth) return;
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=img.naturalWidth; canvas.height=img.naturalHeight;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,0,0);
+      const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+      const px=frame.data;
+      for(let n=0;n<px.length;n+=4){
+        const max=Math.max(px[n],px[n+1],px[n+2]);
+        const min=Math.min(px[n],px[n+1],px[n+2]);
+        const light=(px[n]+px[n+1]+px[n+2])/3;
+        if(light>214 && max-min<30){
+          const keep=Math.max(0,Math.min(1,(246-light)/28));
+          px[n+3]=Math.round(px[n+3]*keep);
+        }
+      }
+      ctx.putImageData(frame,0,0);
+      img.dataset.bgCleaned='1';
+      img.src=canvas.toDataURL('image/png');
+    }catch(error){
+      console.warn('Could not remove the illustration background:',error);
+    }
+  };
+  if(img.complete) makeTransparent();
+  else img.addEventListener('load',makeTransparent,{once:true});
 });
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){

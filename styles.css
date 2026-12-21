@@ -50,15 +50,14 @@ a {
 .hero-video {
   position: absolute;
   z-index: 0;
-  left: calc(50% - 22.5px);
-  bottom: 0;
-  top: auto;
-  width: 1555px;
-  height: 868px;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  transform: translateX(-50%);
+  transform: none;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
   filter: brightness(.83) saturate(.9);
 }
 
@@ -1117,7 +1116,7 @@ footer {
   }
 
   .app-showcase {
-    min-height: 520px;
+    min-height: 920px;
   }
 
   .app-word {
@@ -1126,9 +1125,22 @@ footer {
   }
 
   .app-phone-image {
-    width: min(360px,82vw);
-    margin-top: 20px;
+    width: min(320px,76vw);
+    margin-top: 210px;
   }
+  .logbook-callout {
+    width: calc(50% - 28px);
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .logbook-callout span {
+    font-size: 8px;
+    margin-bottom: 8px;
+  }
+  .logbook-left-top { left: 14px; top: 100px; }
+  .logbook-right-top { right: 14px; top: 100px; }
+  .logbook-left-bottom { left: 14px; top: 735px; }
+  .logbook-right-bottom { right: 14px; top: 735px; }
 
   .destination {
     min-height: 240px;
@@ -1178,6 +1190,8 @@ footer {
   z-index: 0;
   pointer-events: none;
   object-fit: contain;
+  background: transparent;
+  mix-blend-mode: normal;
 }
 .nautilus-art { width: 300px; height: 300px; right: 7%; top: 80px; opacity: .3; transform: rotate(23deg); }
 .manta-art { width: 300px; height: 300px; right: 4%; top: 8px; opacity: .48; }
