@@ -147,6 +147,8 @@ if(toggle&&video){
 
 // Remove only the near-white background connected to the image edges.
 // Unlike global color-keying, this preserves light details inside each sea creature.
+// NOTE: disabled — the sea-art PNGs now ship with transparent backgrounds.
+/*
 document.querySelectorAll('img.sea-art').forEach(img=>{
   const makeBackgroundTransparent=()=>{
     if(img.dataset.bgCleaned==='1'||!img.naturalWidth) return;
@@ -198,6 +200,7 @@ document.querySelectorAll('img.sea-art').forEach(img=>{
   if(img.complete) makeBackgroundTransparent();
   else img.addEventListener('load',makeBackgroundTransparent,{once:true});
 });
+*/
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){
     entry.target.classList.add('in');
