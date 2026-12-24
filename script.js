@@ -211,6 +211,119 @@ function initMenu() {
 }
 
 /**
+ * A proportional scrollbar stays synchronized with touch, wheel and keyboard
+ * scrolling. It is only visible when the card rail actually overflows.
+ */
+function initHorizontalScroll() {
+  for (const shell of document.querySelectorAll(".carousel-shell")) {
+    const rail = shell.querySelector(".scroll-cards");
+    const slider = shell.querySelector(".scroll-indicator");
+    if (!rail || !slider) continue;
+
+    const maxScroll = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+
+    function sync() {
+      const max = maxScroll();
+      const overflowing = max > 1;
+      shell.classList.toggle("is-scrollable", overflowing);
+      rail.classList.toggle("has-scroll-indicator", overflowing);
+      slider.hidden = !overflowing;
+      if (!overflowing) return;
+      const ratio = rail.clientWidth / rail.scrollWidth;
+      const progress = Math.round(
+        Math.max(0, Math.min(1, rail.scrollLeft / max)) * 100,
+      );
+      slider.style.setProperty(
+        "--scroll-thumb",
+        Math.max(0.12, ratio) * 100 + "%",
+      );
+      slider.value = String(progress);
+      slider.setAttribute("aria-valuetext", progress + "% прокрутки");
+    }
+
+    function snapPoints() {
+      const left = rail.getBoundingClientRect().left;
+      const max = maxScroll();
+      return [
+        ...new Set([
+          0,
+          ...[...rail.children].map((card) =>
+            Math.round(
+              Math.max(
+                0,
+                Math.min(
+                  max,
+                  card.getBoundingClientRect().left - left + rail.scrollLeft,
+                ),
+              ),
+            ),
+          ),
+          max,
+        ]),
+      ].sort((a, b) => a - b);
+    }
+
+    function goTo(left) {
+      rail.classList.remove("is-scrubbing");
+      rail.scrollTo({
+        left,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    }
+
+    slider.addEventListener("input", () => {
+      rail.classList.add("is-scrubbing");
+      rail.scrollLeft = (maxScroll() * Number(slider.value)) / 100;
+      slider.setAttribute("aria-valuetext", slider.value + "% прокрутки");
+    });
+
+    slider.addEventListener("change", () => {
+      const left = rail.scrollLeft;
+      const nearest = snapPoints().reduce((a, b) =>
+        Math.abs(b - left) < Math.abs(a - left) ? b : a,
+      );
+      goTo(nearest);
+    });
+
+    slider.addEventListener("pointercancel", () =>
+      rail.classList.remove("is-scrubbing"),
+    );
+    slider.addEventListener("blur", () =>
+      rail.classList.remove("is-scrubbing"),
+    );
+
+    slider.addEventListener("keydown", (event) => {
+      const key = event.key;
+      const points = snapPoints();
+      const left = rail.scrollLeft;
+      let target;
+      if (key === "Home") target = 0;
+      else if (key === "End") target = maxScroll();
+      else if (key === "ArrowRight" || key === "ArrowUp" || key === "PageUp") {
+        target = points.find((p) => p > left + 2) ?? maxScroll();
+      } else if (
+        key === "ArrowLeft" ||
+        key === "ArrowDown" ||
+        key === "PageDown"
+      ) {
+        target = points.filter((p) => p < left - 2).pop() ?? 0;
+      } else return;
+      event.preventDefault();
+      goTo(target);
+    });
+
+    rail.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(sync);
+      observer.observe(rail);
+      for (const card of rail.children) observer.observe(card);
+    }
+    sync();
+  }
+}
+
+/**
  * Scroll-driven motion is reversible: the offset depends on each block's
  * position within the viewport, not a one-off intersection event.
  */
@@ -233,14 +346,19 @@ function initScrollMotion() {
       const bottom = top + element.offsetHeight;
       const enter = Math.max(
         0,
-        Math.min(1, (height - top) / Math.min(220, height * 0.32)),
+        Math.min(1, (height - top) / Math.min(320, height * 0.42)),
       );
       const leave = Math.max(
         0,
-        Math.min(1, bottom / Math.min(170, height * 0.25)),
+        Math.min(1, bottom / Math.min(240, height * 0.32)),
       );
-      const offset = (1 - enter) * 32 - (1 - leave) * 20;
-      const opacity = 0.68 + 0.32 * Math.min(enter, leave);
+      const mobile = window.innerWidth < 720;
+      const travelIn = mobile ? 52 : 76;
+      const travelOut = mobile ? 32 : 48;
+      const ease = (value) => value * value * (3 - 2 * value);
+      const offset =
+        (1 - ease(enter)) * travelIn - (1 - ease(leave)) * travelOut;
+      const opacity = 0.38 + 0.62 * ease(Math.min(enter, leave));
       element.style.setProperty("--reveal-y", offset.toFixed(2) + "px");
       element.style.setProperty("--reveal-opacity", opacity.toFixed(3));
     }
@@ -352,5 +470,6 @@ function initWordmark() {
 
 initHeroVideo();
 initMenu();
+initHorizontalScroll();
 initScrollMotion();
 initWordmark();

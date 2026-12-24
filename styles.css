@@ -1783,6 +1783,89 @@ footer {
   }
 }
 
+/* Horizontal carousel scrollbar. The native scrollbar remains as a no-JS fallback. */
+.carousel-shell {
+  min-width: 0;
+}
+
+.scroll-cards.has-scroll-indicator {
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+
+.scroll-cards.has-scroll-indicator::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-cards.is-scrubbing {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.scroll-indicator {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.scroll-indicator[hidden] {
+  display: none;
+}
+
+.scroll-indicator::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #ffffff29;
+  border-radius: 3px;
+}
+
+.scroll-indicator::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--scroll-thumb, 28%);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--mint);
+  cursor: grab;
+}
+
+.scroll-indicator::-moz-range-track {
+  height: 6px;
+  background: #ffffff29;
+  border-radius: 3px;
+}
+
+.scroll-indicator::-moz-range-thumb {
+  width: var(--scroll-thumb, 28%);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--mint);
+  cursor: grab;
+}
+
+.scroll-indicator:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.scroll-indicator:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+.scroll-indicator:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
 /* Motion runs in both scroll directions and never hides the content. */
 @keyframes phone-float {
   0%,
@@ -1812,8 +1895,16 @@ footer {
   opacity: var(--reveal-opacity, 1);
   transform: translate3d(0, var(--reveal-y, 0px), 0);
   transition:
-    opacity 0.2s linear,
-    transform 0.25s cubic-bezier(0.2, 0.65, 0.25, 1);
+    opacity 0.28s ease-out,
+    transform 0.34s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+/* Animate a scrolling rail as a unit so its cards never clip vertically. */
+.motion-enabled .carousel-shell:not(.is-scrollable),
+.motion-enabled .carousel-shell.is-scrollable .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

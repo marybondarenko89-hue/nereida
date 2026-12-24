@@ -192,44 +192,58 @@
               мир.
             </p>
           </div>
-          <div
-            class="four-cards scroll-cards"
-            tabindex="0"
-            role="region"
-            aria-label="Этапы погружения"
-          >
-            <article class="info-card reveal">
-              <div class="card-no">01</div>
-              <h3>Выберите погружение</h3>
-              <p>
-                Направление, глубину и время — онлайн за 3 минуты. Оплата в
-                рублях, бесплатная отмена за 72 часа.
-              </p>
-            </article>
-            <article class="info-card reveal">
-              <div class="card-no">02</div>
-              <h3>Брифинг<br />20 минут</h3>
-              <p>
-                Пилот&nbsp;покажет маршрут и правила на борту. Никаких
-                тренировок, гидрокостюмов и медосмотра.
-              </p>
-            </article>
-            <article class="info-card reveal">
-              <div class="card-no">03</div>
-              <h3>60–120 минут<br />под водой</h3>
-              <p>
-                Акриловая сфера, кресла с поворотом на 360° и гид-биолог,
-                который рассказывает о каждой встрече.
-              </p>
-            </article>
-            <article class="info-card reveal">
-              <div class="card-no">04</div>
-              <h3>Логбук<br />в приложении</h3>
-              <p>
-                Фото и видео 4K с внешних камер, трек маршрута и список
-                увиденных видов — уже через час.
-              </p>
-            </article>
+          <div class="carousel-shell reveal">
+            <div
+              class="four-cards scroll-cards"
+              id="steps-carousel"
+              tabindex="0"
+              role="region"
+              aria-label="Этапы погружения"
+            >
+              <article class="info-card reveal">
+                <div class="card-no">01</div>
+                <h3>Выберите погружение</h3>
+                <p>
+                  Направление, глубину и время — онлайн за 3 минуты. Оплата в
+                  рублях, бесплатная отмена за 72 часа.
+                </p>
+              </article>
+              <article class="info-card reveal">
+                <div class="card-no">02</div>
+                <h3>Брифинг<br />20 минут</h3>
+                <p>
+                  Пилот&nbsp;покажет маршрут и правила на борту. Никаких
+                  тренировок, гидрокостюмов и медосмотра.
+                </p>
+              </article>
+              <article class="info-card reveal">
+                <div class="card-no">03</div>
+                <h3>60–120 минут<br />под водой</h3>
+                <p>
+                  Акриловая сфера, кресла с поворотом на 360° и гид-биолог,
+                  который рассказывает о каждой встрече.
+                </p>
+              </article>
+              <article class="info-card reveal">
+                <div class="card-no">04</div>
+                <h3>Логбук<br />в приложении</h3>
+                <p>
+                  Фото и видео 4K с внешних камер, трек маршрута и список
+                  увиденных видов — уже через час.
+                </p>
+              </article>
+            </div>
+            <input
+              class="scroll-indicator"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+              aria-label="Прокрутка этапов погружения"
+              aria-controls="steps-carousel"
+              hidden
+            />
           </div>
         </div>
       </section>
@@ -407,60 +421,74 @@
             <span class="pill">ФОРМАТЫ</span>
             <h2 class="display">Три способа увидеть<br />глубину</h2>
           </div>
-          <div
-            class="price-grid scroll-cards"
-            tabindex="0"
-            role="region"
-            aria-label="Тарифы погружений"
-          >
-            <article class="price-card reveal">
-              <h3>Риф</h3>
-              <div class="price">
-                39&nbsp;000&nbsp;₽ <small>за место</small>
-              </div>
-              <p>
-                Первое знакомство: коралловый сад и рыбы на глубине до 120 м.
-              </p>
-              <ul>
-                <li>60 минут под водой</li>
-                <li>Общая капсула на 4–6 гостей</li>
-                <li>Фото в логбуке</li>
-              </ul>
-              <a class="btn" href="#contact">Забронировать</a>
-            </article>
-            <article class="price-card featured reveal">
-              <h3>Глубина <small>ХИТ</small></h3>
-              <div class="price">
-                74&nbsp;000&nbsp;₽ <small>за место</small>
-              </div>
-              <p>
-                Главный маршрут: стены рифов, затонувшие суда, крупные
-                обитатели.
-              </p>
-              <ul>
-                <li>90 минут, до 200 м</li>
-                <li>Капсула на 2–4 гостя</li>
-                <li>Видео 4K и трек маршрута</li>
-                <li>Гид-биолог на борту</li>
-              </ul>
-              <a class="btn" href="#contact">Забронировать</a>
-            </article>
-            <article class="price-card reveal">
-              <h3>Приватная капсула</h3>
-              <div class="price">
-                290&nbsp;000&nbsp;₽ <small>за капсулу</small>
-              </div>
-              <p>
-                Вся субмарина для вашей компании: предложение, юбилей, семейный
-                день.
-              </p>
-              <ul>
-                <li>До 120 минут, до 300 м</li>
-                <li>До 6 гостей, свой маршрут</li>
-                <li>Шампанское и фильм о погружении</li>
-              </ul>
-              <a class="btn" href="#contact">Забронировать</a>
-            </article>
+          <div class="carousel-shell reveal">
+            <div
+              class="price-grid scroll-cards"
+              id="prices-carousel"
+              tabindex="0"
+              role="region"
+              aria-label="Тарифы погружений"
+            >
+              <article class="price-card reveal">
+                <h3>Риф</h3>
+                <div class="price">
+                  39&nbsp;000&nbsp;₽ <small>за место</small>
+                </div>
+                <p>
+                  Первое знакомство: коралловый сад и рыбы на глубине до 120 м.
+                </p>
+                <ul>
+                  <li>60 минут под водой</li>
+                  <li>Общая капсула на 4–6 гостей</li>
+                  <li>Фото в логбуке</li>
+                </ul>
+                <a class="btn" href="#contact">Забронировать</a>
+              </article>
+              <article class="price-card featured reveal">
+                <h3>Глубина <small>ХИТ</small></h3>
+                <div class="price">
+                  74&nbsp;000&nbsp;₽ <small>за место</small>
+                </div>
+                <p>
+                  Главный маршрут: стены рифов, затонувшие суда, крупные
+                  обитатели.
+                </p>
+                <ul>
+                  <li>90 минут, до 200 м</li>
+                  <li>Капсула на 2–4 гостя</li>
+                  <li>Видео 4K и трек маршрута</li>
+                  <li>Гид-биолог на борту</li>
+                </ul>
+                <a class="btn" href="#contact">Забронировать</a>
+              </article>
+              <article class="price-card reveal">
+                <h3>Приватная капсула</h3>
+                <div class="price">
+                  290&nbsp;000&nbsp;₽ <small>за капсулу</small>
+                </div>
+                <p>
+                  Вся субмарина для вашей компании: предложение, юбилей,
+                  семейный день.
+                </p>
+                <ul>
+                  <li>До 120 минут, до 300 м</li>
+                  <li>До 6 гостей, свой маршрут</li>
+                  <li>Шампанское и фильм о погружении</li>
+                </ul>
+                <a class="btn" href="#contact">Забронировать</a>
+              </article>
+            </div>
+            <input
+              class="scroll-indicator"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+              aria-label="Прокрутка тарифов"
+              aria-controls="prices-carousel"
+              hidden
+            />
           </div>
         </div>
       </section>
